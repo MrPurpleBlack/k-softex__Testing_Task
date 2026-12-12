@@ -1,5 +1,6 @@
 using Loans_Api.Data;
 using Loans_Api.Exceptions;
+using Loans_Api.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Loans_Api.Repositories;

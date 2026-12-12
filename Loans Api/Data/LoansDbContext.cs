@@ -11,6 +11,8 @@ public sealed class LoansDbContext(DbContextOptions<LoansDbContext> options)
 
     public DbSet<Template> Templates => Set<Template>();
 
+    public DbSet<Notification> Notifications => Set<Notification>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Customer>(entity =>
@@ -45,6 +47,26 @@ public sealed class LoansDbContext(DbContextOptions<LoansDbContext> options)
             entity.HasKey(template => template.TypeName);
             entity.Property(template => template.TypeName).IsRequired();
             entity.Property(template => template.TemplateText).IsRequired();
+        });
+
+        modelBuilder.Entity<Notification>(entity =>
+        {
+            entity.ToTable("Notifications");
+            entity.HasKey(notification => notification.Id);
+            entity.Property(notification => notification.Id).ValueGeneratedOnAdd();
+            entity.Property(notification => notification.CreditNumber).IsRequired();
+            entity.Property(notification => notification.Type).IsRequired();
+            entity.Property(notification => notification.SentDateUtc).IsRequired();
+
+            entity.HasOne(notification => notification.Customer)
+                .WithMany()
+                .HasForeignKey(notification => notification.CreditNumber)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(notification => notification.Template)
+                .WithMany()
+                .HasForeignKey(notification => notification.Type)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

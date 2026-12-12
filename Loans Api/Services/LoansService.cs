@@ -1,7 +1,7 @@
 using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
 using Loans_Api.Exceptions;
-using Loans_Api.Repositories;
+using Loans_Api.Repositories.Interfaces;
 using Loans.proto;
 using LoanEntity = Loans_Api.Data.Loan;
 using Loan = Loans.proto.Loan;

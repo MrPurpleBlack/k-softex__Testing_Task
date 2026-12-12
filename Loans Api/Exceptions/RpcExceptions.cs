@@ -15,3 +15,10 @@ public sealed class InvalidArgumentException : RpcException
     {
     }
 }
+
+public sealed class AlreadyExistsException : RpcException
+{
+    public AlreadyExistsException(string message) : base(new Status(StatusCode.AlreadyExists, message))
+    {
+    }
+}

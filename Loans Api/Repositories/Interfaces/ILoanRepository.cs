@@ -1,6 +1,6 @@
 using Loans_Api.Data;
 
-namespace Loans_Api.Repositories;
+namespace Loans_Api.Repositories.Interfaces;
 
 public interface ILoanRepository
 {

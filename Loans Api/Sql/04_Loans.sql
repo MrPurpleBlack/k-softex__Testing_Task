@@ -6,7 +6,7 @@ BEGIN
     CREATE TABLE dbo.Loans
     (
         Id            int            NOT NULL IDENTITY(1, 1),
-        CreditNumber  nvarchar(450)  NOT NULL,
+        CreditNumber  nvarchar(100)  NOT NULL,
         Amount        decimal(18, 2) NOT NULL,
         DueDate       date           NOT NULL,
         ClosedTimeUtc datetime2      NULL,

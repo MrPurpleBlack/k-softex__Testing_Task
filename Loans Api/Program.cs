@@ -9,15 +9,23 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddGrpc().AddJsonTranscoding();
 builder.Services.AddLoansDatabase();
+
+// Repositories
 builder.Services.AddScoped<ILoanRepository, LoanRepository>();
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<INotificationsRepository, NotificationsRepository>();
 builder.Services.AddScoped<INotificationResponseRepository, NotificationResponseRepository>();
+
+// Strategies
 builder.Services.AddScoped<INotificationStrategy, SmsNotificationStrategy>();
+
+// Options
+builder.Services.Configure<NotificationOptions>(builder.Configuration.GetSection("Notifications"));
 builder.Services.Configure<MessageBirdOptions>(builder.Configuration.GetSection("MessageBird"));
 
 var app = builder.Build();
 
+// Services
 app.MapGrpcService<LoansService>();
 app.MapGrpcService<CustomersService>();
 app.MapGrpcService<NotificationsService>();

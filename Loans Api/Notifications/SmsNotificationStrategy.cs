@@ -1,3 +1,4 @@
+using System.Globalization;
 using Loans_Api.Data;
 using Loans_Api.Exceptions;
 using Loans_Api.Repositories.Interfaces;
@@ -12,17 +13,20 @@ public sealed class SmsNotificationStrategy : INotificationStrategy
     private readonly ILoanRepository _loanRepository;
     private readonly INotificationResponseRepository _responseRepository;
     private readonly IOptionsMonitor<MessageBirdOptions> _options;
+    private readonly IOptionsMonitor<NotificationOptions> _notificationOptions;
     private readonly ILogger<SmsNotificationStrategy> _logger;
 
     public SmsNotificationStrategy(
         ILoanRepository loanRepository,
         INotificationResponseRepository responseRepository,
         IOptionsMonitor<MessageBirdOptions> options,
+        IOptionsMonitor<NotificationOptions> notificationOptions,
         ILogger<SmsNotificationStrategy> logger)
     {
         _loanRepository = loanRepository;
         _responseRepository = responseRepository;
         _options = options;
+        _notificationOptions = notificationOptions;
         _logger = logger;
     }
 
@@ -57,11 +61,14 @@ public sealed class SmsNotificationStrategy : INotificationStrategy
             throw new InternalException($"SMS to {customer.PhoneNumber} could not be sent: not a valid MSISDN.");
         }
 
+        var notificationOptions = _notificationOptions.CurrentValue;
+        var culture = CultureInfo.GetCultureInfo(notificationOptions.DefaultCulture);
+
         var text = templateText
             .Replace("{CreditNumber}", creditNumber, StringComparison.OrdinalIgnoreCase)
             .Replace("{Name}", customer.Name, StringComparison.OrdinalIgnoreCase)
-            .Replace("{Amount}", loan.Amount.ToString("C"), StringComparison.OrdinalIgnoreCase)
-            .Replace("{DueDate}", loan.DueDate.ToString("d"), StringComparison.OrdinalIgnoreCase);
+            .Replace("{Amount}", loan.Amount.ToString("C", culture), StringComparison.OrdinalIgnoreCase)
+            .Replace("{DueDate}", loan.DueDate.ToString("d", culture), StringComparison.OrdinalIgnoreCase);
 
         try
         {

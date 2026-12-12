@@ -7,4 +7,6 @@ public sealed class MessageBirdOptions
     public string Originator { get; set; } = "Loans";
 
     public bool Enabled { get; set; }
+
+    public int MaxRetries { get; set; } = 3;
 }

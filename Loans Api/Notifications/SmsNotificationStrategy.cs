@@ -4,6 +4,7 @@ using Loans_Api.Exceptions;
 using Loans_Api.Repositories.Interfaces;
 using MessageBird;
 using MessageBird.Exceptions;
+using MessageBird.Objects;
 using Microsoft.Extensions.Options;
 
 namespace Loans_Api.Notifications;
@@ -73,7 +74,7 @@ public sealed class SmsNotificationStrategy : INotificationStrategy
         try
         {
             var client = Client.CreateDefault(options.ApiKey);
-            var sms = client.SendMessage(options.Originator, text, [recipient]);
+            var sms = await SendWithRetriesAsync(client, options, text, recipient, cancellationToken);
             _logger.LogInformation("SMS sent to {PhoneNumber} with MessageBird id {MessageId}.", customer.PhoneNumber, sms.Id);
 
             var status = sms.Recipients?.Items?.FirstOrDefault();
@@ -94,6 +95,34 @@ public sealed class SmsNotificationStrategy : INotificationStrategy
         {
             _logger.LogError(exception, "MessageBird rejected the SMS to {PhoneNumber}.", customer.PhoneNumber);
             throw new InternalException($"SMS to {customer.PhoneNumber} could not be sent.");
+        }
+    }
+
+    private async Task<Message> SendWithRetriesAsync(
+        Client client,
+        MessageBirdOptions options,
+        string text,
+        long recipient,
+        CancellationToken cancellationToken)
+    {
+        var maxRetries = Math.Max(0, options.MaxRetries);
+
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                return client.SendMessage(options.Originator, text, [recipient]);
+            }
+            catch (ErrorException exception) when (attempt < maxRetries)
+            {
+                _logger.LogWarning(
+                    exception,
+                    "MessageBird send failed (attempt {Attempt} of {MaxAttempts}); retrying.",
+                    attempt + 1,
+                    maxRetries + 1);
+
+                await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
+            }
         }
     }
 }

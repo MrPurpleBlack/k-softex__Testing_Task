@@ -1,3 +1,5 @@
+using Loans.proto;
+
 namespace Loans_Api.Data;
 
 public sealed class Notification
@@ -8,7 +10,7 @@ public sealed class Notification
 
     public Customer? Customer { get; set; }
 
-    public required string Type { get; set; }
+    public NotificationType Type { get; set; }
 
     public Template? Template { get; set; }
 

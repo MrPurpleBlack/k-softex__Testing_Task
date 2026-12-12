@@ -2,6 +2,7 @@ using Loans_Api.Data;
 using Loans_Api.Exceptions;
 using Loans_Api.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using NotificationType = Loans.proto.NotificationType;
 
 namespace Loans_Api.Repositories;
 
@@ -14,13 +15,13 @@ public class NotificationsRepository : INotificationsRepository
         _db = db;
     }
 
-    public async Task<string> GetNotificationTemplateAsync(string typeName, CancellationToken cancellationToken)
+    public async Task<string> GetNotificationTemplateAsync(NotificationType type, CancellationToken cancellationToken)
     {
-        var template = await _db.Templates.SingleOrDefaultAsync(t => t.TypeName == typeName, cancellationToken);
+        var template = await _db.Templates.SingleOrDefaultAsync(t => t.Type == type, cancellationToken);
 
         if (template is null)
         {
-            throw new InvalidArgumentException($"Template {typeName} does not exist.");
+            throw new InvalidArgumentException($"Template {type} does not exist.");
         }
 
         return template.TemplateText;
@@ -32,47 +33,22 @@ public class NotificationsRepository : INotificationsRepository
         await _db.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task AddTemplateAsync(Template template, CancellationToken cancellationToken)
+    public async Task<Template> UpdateNotificationTemplateAsync(Template template, CancellationToken cancellationToken)
     {
-        if (await _db.Templates.AnyAsync(t => t.TypeName == template.TypeName, cancellationToken))
+        var existing = await _db.Templates.SingleOrDefaultAsync(t => t.Type == template.Type, cancellationToken);
+
+        if (existing is null)
         {
-            throw new AlreadyExistsException($"Template {template.TypeName} already exists.");
+            _db.Templates.Add(template);
+            await _db.SaveChangesAsync(cancellationToken);
+
+            return template;
         }
 
-        _db.Templates.Add(template);
-        await _db.SaveChangesAsync(cancellationToken);
-    }
+        existing.TemplateText = template.TemplateText;
 
-    public async Task<Template> UpdateTemplateAsync(string typeName, string templateText, CancellationToken cancellationToken)
-    {
-        var template = await _db.Templates.SingleOrDefaultAsync(t => t.TypeName == typeName, cancellationToken);
-
-        if (template is null)
-        {
-            throw new NotFoundException($"Template {typeName} was not found.");
-        }
-
-        template.TemplateText = templateText;
         await _db.SaveChangesAsync(cancellationToken);
 
-        return template;
-    }
-
-    public async Task DeleteTemplateAsync(string typeName, CancellationToken cancellationToken)
-    {
-        var template = await _db.Templates.SingleOrDefaultAsync(t => t.TypeName == typeName, cancellationToken);
-
-        if (template is null)
-        {
-            throw new NotFoundException($"Template {typeName} was not found.");
-        }
-
-        if (await _db.Notifications.AnyAsync(n => n.Type == typeName, cancellationToken))
-        {
-            throw new InvalidArgumentException($"Template {typeName} is used by existing notifications.");
-        }
-
-        _db.Templates.Remove(template);
-        await _db.SaveChangesAsync(cancellationToken);
+        return existing;
     }
 }

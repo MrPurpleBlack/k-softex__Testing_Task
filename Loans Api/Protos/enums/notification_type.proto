@@ -1,0 +1,10 @@
+syntax = "proto3";
+package loans.proto;
+option csharp_namespace = "Loans.proto";
+
+enum NotificationType {
+  UNKNOWN           = 0;
+  REMINDER          = 1;
+  PAYMENT_NOTICE    = 2;
+  TERMINATION       = 3;
+}

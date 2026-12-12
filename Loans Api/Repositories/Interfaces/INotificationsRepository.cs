@@ -1,16 +1,13 @@
 using Loans_Api.Data;
+using NotificationType = Loans.proto.NotificationType;
 
 namespace Loans_Api.Repositories.Interfaces;
 
 public interface INotificationsRepository
 {
-    Task<string> GetNotificationTemplateAsync(string typeName, CancellationToken cancellationToken);
+    Task<string> GetNotificationTemplateAsync(NotificationType type, CancellationToken cancellationToken);
 
     Task AddNotificationAsync(Notification notification, CancellationToken cancellationToken);
 
-    Task AddTemplateAsync(Template template, CancellationToken cancellationToken);
-
-    Task<Template> UpdateTemplateAsync(string typeName, string templateText, CancellationToken cancellationToken);
-
-    Task DeleteTemplateAsync(string typeName, CancellationToken cancellationToken);
+    Task<Template> UpdateNotificationTemplateAsync(Template template, CancellationToken cancellationToken);
 }

@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <Protobuf Include="Protos\loan.proto" ProtoRoot="Protos" GrpcServices="None" />
+    <Protobuf Include="Protos\enums\notification_type.proto" ProtoRoot="Protos" GrpcServices="None" />
     <Protobuf Include="Protos\grpc\loans.proto" ProtoRoot="Protos" GrpcServices="Server" />
     <Protobuf Include="Protos\grpc\notifications.proto" ProtoRoot="Protos" GrpcServices="Server" />
   </ItemGroup>

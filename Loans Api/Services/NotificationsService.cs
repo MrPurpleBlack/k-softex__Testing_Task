@@ -25,14 +25,14 @@ public class NotificationsService : NotificationService.NotificationServiceBase
     public override async Task<Notification> CreateNotification(CreateNotificationRequest request, ServerCallContext context)
     {
         var creditNumber = request.CreditNumber?.Trim();
-        var notificationType = request.NotificationType?.Trim();
+        var notificationType = request.NotificationType;
 
         if (string.IsNullOrWhiteSpace(creditNumber))
         {
             throw new InvalidArgumentException("Credit number is required.");
         }
 
-        if (string.IsNullOrWhiteSpace(notificationType))
+        if (notificationType == NotificationType.Unknown)
         {
             throw new InvalidArgumentException("Notification type is required.");
         }
@@ -56,13 +56,11 @@ public class NotificationsService : NotificationService.NotificationServiceBase
         return ToProto(notification);
     }
 
-    public override async Task<Template> CreateTemplate(Template request, ServerCallContext context)
+    public override async Task<Template> UpdateNotificationTemplate(Template request, ServerCallContext context)
     {
-        var typeName = request.TypeName?.Trim();
-
-        if (string.IsNullOrWhiteSpace(typeName))
+        if (request.Type == NotificationType.Unknown)
         {
-            throw new InvalidArgumentException("Template type name is required.");
+            throw new InvalidArgumentException("Notification type is required.");
         }
 
         if (string.IsNullOrWhiteSpace(request.TemplateText))
@@ -72,46 +70,13 @@ public class NotificationsService : NotificationService.NotificationServiceBase
 
         var template = new TemplateEntity
         {
-            TypeName = typeName,
+            Type = request.Type,
             TemplateText = request.TemplateText
         };
 
-        await _repository.AddTemplateAsync(template, context.CancellationToken);
+        var saved = await _repository.UpdateNotificationTemplateAsync(template, context.CancellationToken);
 
-        return ToProto(template);
-    }
-
-    public override async Task<Template> UpdateTemplate(Template request, ServerCallContext context)
-    {
-        var typeName = request.TypeName?.Trim();
-
-        if (string.IsNullOrWhiteSpace(typeName))
-        {
-            throw new InvalidArgumentException("Template type name is required.");
-        }
-
-        if (string.IsNullOrWhiteSpace(request.TemplateText))
-        {
-            throw new InvalidArgumentException("Template text is required.");
-        }
-
-        var template = await _repository.UpdateTemplateAsync(typeName, request.TemplateText, context.CancellationToken);
-
-        return ToProto(template);
-    }
-
-    public override async Task<Empty> DeleteTemplate(DeleteTemplateRequest request, ServerCallContext context)
-    {
-        var typeName = request.TypeName?.Trim();
-
-        if (string.IsNullOrWhiteSpace(typeName))
-        {
-            throw new InvalidArgumentException("Template type name is required.");
-        }
-
-        await _repository.DeleteTemplateAsync(typeName, context.CancellationToken);
-
-        return new Empty();
+        return ToProto(saved);
     }
 
     private static Notification ToProto(NotificationEntity notification)
@@ -129,7 +94,7 @@ public class NotificationsService : NotificationService.NotificationServiceBase
     {
         return new Template
         {
-            TypeName = template.TypeName,
+            Type = template.Type,
             TemplateText = template.TemplateText
         };
     }

@@ -5,9 +5,9 @@ IF OBJECT_ID(N'dbo.Templates', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.Templates
     (
-        TypeName     nvarchar(100) NOT NULL,
+        Type         int           NOT NULL,
         TemplateText nvarchar(max) NOT NULL,
-        CONSTRAINT PK_Templates PRIMARY KEY (TypeName)
+        CONSTRAINT PK_Templates PRIMARY KEY (Type)
     );
 END;
 GO

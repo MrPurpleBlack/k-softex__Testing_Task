@@ -44,8 +44,8 @@ public sealed class LoansDbContext(DbContextOptions<LoansDbContext> options)
         modelBuilder.Entity<Template>(entity =>
         {
             entity.ToTable("Templates");
-            entity.HasKey(template => template.TypeName);
-            entity.Property(template => template.TypeName).IsRequired();
+            entity.HasKey(template => template.Type);
+            entity.Property(template => template.Type).IsRequired();
             entity.Property(template => template.TemplateText).IsRequired();
         });
 

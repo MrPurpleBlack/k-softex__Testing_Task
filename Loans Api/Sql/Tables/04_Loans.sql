@@ -13,7 +13,6 @@ BEGIN
         CONSTRAINT PK_Loans PRIMARY KEY (Id),
         CONSTRAINT FK_Loans_Customers_CreditNumber
             FOREIGN KEY (CreditNumber) REFERENCES dbo.Customers (CreditNumber)
-            ON DELETE CASCADE
     );
 END;
 GO

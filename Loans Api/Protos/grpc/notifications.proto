@@ -24,18 +24,18 @@ service NotificationService {
 }
 
 message Notification {
-  int32                     id                  = 1;
-  string                    credit_number       = 2;
-  NotificationType          notification_type   = 3;
-  google.protobuf.Timestamp sent_date_utc       = 4;
+  int32                     id                 = 1;
+  string                    credit_number      = 2;
+  NotificationType          notification_type  = 3;
+  google.protobuf.Timestamp sent_date_utc      = 4;
 }
 
 message CreateNotificationRequest {
-  string                    credit_number       = 1;
-  NotificationType          notification_type   = 2;
+  string                    credit_number      = 1;
+  NotificationType          notification_type  = 2;
 }
 
 message Template {
-  NotificationType          type                = 1;
-  string                    template_text       = 2;
+  NotificationType          type               = 1;
+  string                    template_text      = 2;
 }

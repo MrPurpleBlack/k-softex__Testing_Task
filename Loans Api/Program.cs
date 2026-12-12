@@ -10,6 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddGrpc().AddJsonTranscoding();
 builder.Services.AddLoansDatabase();
 builder.Services.AddScoped<ILoanRepository, LoanRepository>();
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<INotificationsRepository, NotificationsRepository>();
 builder.Services.AddScoped<INotificationStrategy, SmsNotificationStrategy>();
 builder.Services.Configure<MessageBirdOptions>(builder.Configuration.GetSection("MessageBird"));
@@ -17,6 +18,7 @@ builder.Services.Configure<MessageBirdOptions>(builder.Configuration.GetSection(
 var app = builder.Build();
 
 app.MapGrpcService<LoansService>();
+app.MapGrpcService<CustomersService>();
 app.MapGrpcService<NotificationsService>();
 
 using (var scope = app.Services.CreateScope())

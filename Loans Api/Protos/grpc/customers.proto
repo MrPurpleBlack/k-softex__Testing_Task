@@ -1,0 +1,71 @@
+syntax = "proto3";
+package loans.proto;
+option csharp_namespace = "Loans.proto";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+service CustomerService {
+
+  rpc GetCustomers(google.protobuf.Empty) returns (GetCustomersResponse) {
+    option (google.api.http) = {
+      get: "/customers"
+    };
+  }
+
+  rpc GetCustomer(GetCustomerRequest) returns (Customer) {
+    option (google.api.http) = {
+      get: "/customers/{credit_number}"
+    };
+  }
+
+  rpc CreateCustomer(CreateCustomerRequest) returns (Customer) {
+    option (google.api.http) = {
+      post: "/customers"
+      body: "*"
+    };
+  }
+
+  rpc UpdateCustomer(UpdateCustomerRequest) returns (Customer) {
+    option (google.api.http) = {
+      put: "/customers/{credit_number}"
+      body: "*"
+    };
+  }
+
+  rpc DeleteCustomer(DeleteCustomerRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/customers/{credit_number}"
+    };
+  }
+}
+
+message Customer {
+  string                    credit_number      = 1;
+  string                    name               = 2;
+  string                    phone_number       = 3;
+}
+
+message GetCustomersResponse {
+  repeated Customer         customers          = 1;
+}
+
+message GetCustomerRequest {
+  string                    credit_number      = 1;
+}
+
+message CreateCustomerRequest {
+  string                    credit_number      = 1;
+  string                    name               = 2;
+  string                    phone_number       = 3;
+}
+
+message UpdateCustomerRequest {
+  string                    credit_number      = 1;
+  string                    name               = 2;
+  string                    phone_number       = 3;
+}
+
+message DeleteCustomerRequest {
+  string                    credit_number      = 1;
+}

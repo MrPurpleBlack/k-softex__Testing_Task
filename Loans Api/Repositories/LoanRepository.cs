@@ -28,6 +28,16 @@ public class LoanRepository : ILoanRepository
             .SingleOrDefaultAsync(loan => loan.Id == id, cancellationToken);
     }
 
+    public Task<Loan?> GetLoanByCreditNumberAsync(string creditNumber, CancellationToken cancellationToken)
+    {
+        return _db.Loans
+            .AsNoTracking()
+            .Include(loan => loan.Customer)
+            .Where(loan => loan.CreditNumber == creditNumber && loan.ClosedTimeUtc == null)
+            .OrderByDescending(loan => loan.DueDate)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
     public async Task AddAsync(Loan loan, CancellationToken cancellationToken)
     {
         _db.Loans.Add(loan);

@@ -1,5 +1,6 @@
 using Loans_Api.Data;
 using Loans_Api.Infrastructure;
+using Loans_Api.Notifications;
 using Loans_Api.Repositories;
 using Loans_Api.Repositories.Interfaces;
 using Loans_Api.Services;
@@ -10,6 +11,8 @@ builder.Services.AddGrpc().AddJsonTranscoding();
 builder.Services.AddLoansDatabase();
 builder.Services.AddScoped<ILoanRepository, LoanRepository>();
 builder.Services.AddScoped<INotificationsRepository, NotificationsRepository>();
+builder.Services.AddScoped<INotificationStrategy, SmsNotificationStrategy>();
+builder.Services.Configure<MessageBirdOptions>(builder.Configuration.GetSection("MessageBird"));
 
 var app = builder.Build();
 

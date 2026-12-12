@@ -14,18 +14,20 @@ public class NotificationsRepository : INotificationsRepository
         _db = db;
     }
 
+    public async Task<string> GetNotificationTemplateAsync(string typeName, CancellationToken cancellationToken)
+    {
+        var template = await _db.Templates.SingleOrDefaultAsync(t => t.TypeName == typeName, cancellationToken);
+
+        if (template is null)
+        {
+            throw new InvalidArgumentException($"Template {typeName} does not exist.");
+        }
+
+        return template.TemplateText;
+    }
+
     public async Task AddNotificationAsync(Notification notification, CancellationToken cancellationToken)
     {
-        if (!await _db.Customers.AnyAsync(c => c.CreditNumber == notification.CreditNumber, cancellationToken))
-        {
-            throw new InvalidArgumentException($"Customer {notification.CreditNumber} does not exist.");
-        }
-
-        if (!await _db.Templates.AnyAsync(t => t.TypeName == notification.Type, cancellationToken))
-        {
-            throw new InvalidArgumentException($"Template {notification.Type} does not exist.");
-        }
-
         _db.Notifications.Add(notification);
         await _db.SaveChangesAsync(cancellationToken);
     }

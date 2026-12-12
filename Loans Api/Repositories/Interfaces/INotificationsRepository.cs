@@ -4,6 +4,8 @@ namespace Loans_Api.Repositories.Interfaces;
 
 public interface INotificationsRepository
 {
+    Task<string> GetNotificationTemplateAsync(string typeName, CancellationToken cancellationToken);
+
     Task AddNotificationAsync(Notification notification, CancellationToken cancellationToken);
 
     Task AddTemplateAsync(Template template, CancellationToken cancellationToken);

@@ -8,6 +8,8 @@ public interface ILoanRepository
 
     Task<Loan?> GetByIdAsync(int id, CancellationToken cancellationToken);
 
+    Task<Loan?> GetLoanByCreditNumberAsync(string creditNumber, CancellationToken cancellationToken);
+
     Task AddAsync(Loan loan, CancellationToken cancellationToken);
 
     Task UpdateAsync(Loan loan, CancellationToken cancellationToken);

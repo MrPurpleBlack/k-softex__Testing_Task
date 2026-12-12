@@ -22,3 +22,10 @@ public sealed class AlreadyExistsException : RpcException
     {
     }
 }
+
+public sealed class InternalException : RpcException
+{
+    public InternalException(string message) : base(new Status(StatusCode.Internal, message))
+    {
+    }
+}

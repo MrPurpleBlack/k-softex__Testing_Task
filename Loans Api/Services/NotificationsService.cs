@@ -1,6 +1,7 @@
 using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
 using Loans_Api.Exceptions;
+using Loans_Api.Notifications;
 using Loans_Api.Repositories.Interfaces;
 using Loans.proto;
 using NotificationEntity = Loans_Api.Data.Notification;
@@ -13,10 +14,12 @@ namespace Loans_Api.Services;
 public class NotificationsService : NotificationService.NotificationServiceBase
 {
     private readonly INotificationsRepository _repository;
+    private readonly IEnumerable<INotificationStrategy> _notificationStrategies;
 
-    public NotificationsService(INotificationsRepository repository)
+    public NotificationsService(INotificationsRepository repository, IEnumerable<INotificationStrategy> notificationStrategies)
     {
         _repository = repository;
+        _notificationStrategies = notificationStrategies;
     }
 
     public override async Task<Notification> CreateNotification(CreateNotificationRequest request, ServerCallContext context)
@@ -41,7 +44,12 @@ public class NotificationsService : NotificationService.NotificationServiceBase
             SentDateUtc = DateTime.UtcNow
         };
 
-        // TODO : Add notifications sending strategies
+        var templateText = await _repository.GetNotificationTemplateAsync(notification.Type, context.CancellationToken);
+
+        foreach (var notificationStrategy in _notificationStrategies)
+        {
+            await notificationStrategy.SendAsync(notification.CreditNumber, templateText, context.CancellationToken);
+        }
 
         await _repository.AddNotificationAsync(notification, context.CancellationToken);
 

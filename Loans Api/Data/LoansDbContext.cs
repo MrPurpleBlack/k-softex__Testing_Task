@@ -13,6 +13,8 @@ public sealed class LoansDbContext(DbContextOptions<LoansDbContext> options)
 
     public DbSet<Notification> Notifications => Set<Notification>();
 
+    public DbSet<NotificationResponse> NotificationResponses => Set<NotificationResponse>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Customer>(entity =>
@@ -67,6 +69,24 @@ public sealed class LoansDbContext(DbContextOptions<LoansDbContext> options)
                 .WithMany()
                 .HasForeignKey(notification => notification.Type)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<NotificationResponse>(entity =>
+        {
+            entity.ToTable("NotificationResponses");
+            entity.HasKey(response => response.Id);
+            entity.Property(response => response.Id).ValueGeneratedOnAdd();
+            entity.Property(response => response.CreditNumber).IsRequired();
+            entity.Property(response => response.Provider).IsRequired();
+            entity.Property(response => response.ProviderMessageId).IsRequired();
+            entity.Property(response => response.Status).IsRequired();
+            entity.Property(response => response.StatusDatetimeUtc).IsRequired();
+            entity.Property(response => response.CreatedAtUtc).IsRequired();
+
+            entity.HasOne(response => response.Customer)
+                .WithMany()
+                .HasForeignKey(response => response.CreditNumber)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

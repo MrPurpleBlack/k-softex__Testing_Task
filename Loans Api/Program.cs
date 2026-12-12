@@ -12,6 +12,7 @@ builder.Services.AddLoansDatabase();
 builder.Services.AddScoped<ILoanRepository, LoanRepository>();
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<INotificationsRepository, NotificationsRepository>();
+builder.Services.AddScoped<INotificationResponseRepository, NotificationResponseRepository>();
 builder.Services.AddScoped<INotificationStrategy, SmsNotificationStrategy>();
 builder.Services.Configure<MessageBirdOptions>(builder.Configuration.GetSection("MessageBird"));
 

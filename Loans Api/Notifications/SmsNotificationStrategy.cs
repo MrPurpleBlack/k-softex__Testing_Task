@@ -1,3 +1,4 @@
+using Loans_Api.Data;
 using Loans_Api.Exceptions;
 using Loans_Api.Repositories.Interfaces;
 using MessageBird;
@@ -9,15 +10,18 @@ namespace Loans_Api.Notifications;
 public sealed class SmsNotificationStrategy : INotificationStrategy
 {
     private readonly ILoanRepository _loanRepository;
+    private readonly INotificationResponseRepository _responseRepository;
     private readonly IOptionsMonitor<MessageBirdOptions> _options;
     private readonly ILogger<SmsNotificationStrategy> _logger;
 
     public SmsNotificationStrategy(
         ILoanRepository loanRepository,
+        INotificationResponseRepository responseRepository,
         IOptionsMonitor<MessageBirdOptions> options,
         ILogger<SmsNotificationStrategy> logger)
     {
         _loanRepository = loanRepository;
+        _responseRepository = responseRepository;
         _options = options;
         _logger = logger;
     }
@@ -64,6 +68,20 @@ public sealed class SmsNotificationStrategy : INotificationStrategy
             var client = Client.CreateDefault(options.ApiKey);
             var sms = client.SendMessage(options.Originator, text, [recipient]);
             _logger.LogInformation("SMS sent to {PhoneNumber} with MessageBird id {MessageId}.", customer.PhoneNumber, sms.Id);
+
+            var status = sms.Recipients?.Items?.FirstOrDefault();
+
+            var response = new NotificationResponse
+            {
+                CreditNumber = creditNumber,
+                Provider = "MessageBird",
+                ProviderMessageId = sms.Id,
+                Status = status?.Status?.ToString() ?? "unknown",
+                StatusDatetimeUtc = status?.StatusDatetime ?? sms.Created ?? DateTime.UtcNow,
+                CreatedAtUtc = DateTime.UtcNow
+            };
+
+            await _responseRepository.AddAsync(response, cancellationToken);
         }
         catch (ErrorException exception)
         {

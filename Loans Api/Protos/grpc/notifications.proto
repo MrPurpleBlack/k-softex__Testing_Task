@@ -31,11 +31,11 @@ message Notification {
 }
 
 message CreateNotificationRequest {
-  string                    credit_number      = 1;
-  NotificationType          notification_type  = 2;
+  string                    credit_number       = 1;
+  NotificationType          notification_type   = 2;
 }
 
 message Template {
-  NotificationType          type               = 1;
-  string                    template_text      = 2;
+  NotificationType          type                = 1;
+  string                    template_text       = 2;
 }

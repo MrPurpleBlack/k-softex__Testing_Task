@@ -32,9 +32,9 @@ public class NotificationsRepository : INotificationsRepository
         return _db.Notifications
             .AsNoTracking()
             .Where(notification =>
-                string.IsNullOrEmpty(creditNumber) || notification.CreditNumber == creditNumber &&
-                fromUtc == null || notification.SentDateUtc >= fromUtc &&
-                fromUtc == null || notification.SentDateUtc <= toUtc)
+                (string.IsNullOrEmpty(creditNumber) || notification.CreditNumber == creditNumber) &&
+                (fromUtc == null || notification.SentDateUtc >= fromUtc) &&
+                (fromUtc == null || notification.SentDateUtc <= toUtc))
             .OrderByDescending(notification => notification.SentDateUtc)
             .ToListAsync(cancellationToken);
     }

@@ -10,8 +10,6 @@ Sms implemeted with **MessageBird SMS API**.
 
 ## Suggestions
 
-TODO: Add tests!
-
 Current implementation works as a skeleton for a basic functionality. In the future I suggest to:
 
 - Add cache layer between Service and DB so there is no latency from db query;

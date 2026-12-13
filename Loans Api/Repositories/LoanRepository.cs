@@ -24,7 +24,6 @@ public class LoanRepository : ILoanRepository
     public Task<Loan?> GetByIdAsync(int id, CancellationToken cancellationToken)
     {
         return _db.Loans
-            .AsNoTracking()
             .SingleOrDefaultAsync(loan => loan.Id == id, cancellationToken);
     }
 

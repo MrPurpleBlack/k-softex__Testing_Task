@@ -12,20 +12,20 @@ namespace Loans_Api.Notifications;
 public sealed class SmsNotificationStrategy : INotificationStrategy
 {
     private readonly ILoanRepository _loanRepository;
-    private readonly INotificationResponseRepository _responseRepository;
+    private readonly IMessageBirdRepository _messageBirdRepository;
     private readonly IOptionsMonitor<MessageBirdOptions> _options;
     private readonly IOptionsMonitor<NotificationOptions> _notificationOptions;
     private readonly ILogger<SmsNotificationStrategy> _logger;
 
     public SmsNotificationStrategy(
         ILoanRepository loanRepository,
-        INotificationResponseRepository responseRepository,
+        IMessageBirdRepository messageBirdRepository,
         IOptionsMonitor<MessageBirdOptions> options,
         IOptionsMonitor<NotificationOptions> notificationOptions,
         ILogger<SmsNotificationStrategy> logger)
     {
         _loanRepository = loanRepository;
-        _responseRepository = responseRepository;
+        _messageBirdRepository = messageBirdRepository;
         _options = options;
         _notificationOptions = notificationOptions;
         _logger = logger;
@@ -83,7 +83,7 @@ public sealed class SmsNotificationStrategy : INotificationStrategy
 
             var status = sms.Recipients?.Items?.FirstOrDefault();
 
-            var response = new NotificationResponse
+            var response = new MessageBirdResponse
             {
                 CreditNumber = creditNumber,
                 Provider = "MessageBird",
@@ -93,7 +93,7 @@ public sealed class SmsNotificationStrategy : INotificationStrategy
                 CreatedAtUtc = DateTime.UtcNow
             };
 
-            await _responseRepository.AddAsync(response, cancellationToken);
+            await _messageBirdRepository.AddAsync(response, cancellationToken);
         }
         catch (ErrorException exception)
         {

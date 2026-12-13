@@ -1,7 +1,5 @@
 using Loans_Api.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Loans_Api.Infrastructure;
 
@@ -16,7 +14,7 @@ public static class ServiceCollectionExtensions
             var connectionString = configuration.GetConnectionString("LoansDatabase")
                 ?? throw new InvalidOperationException("The 'LoansDatabase' connection string is missing.");
 
-            options.UseSqlite(connectionString);
+            options.UseSqlServer(connectionString);
         });
 
         return services;

@@ -13,7 +13,7 @@ public sealed class LoansDbContext(DbContextOptions<LoansDbContext> options)
 
     public DbSet<Notification> Notifications => Set<Notification>();
 
-    public DbSet<NotificationResponse> NotificationResponses => Set<NotificationResponse>();
+    public DbSet<MessageBirdResponse> MessageBirdResponses => Set<MessageBirdResponse>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -74,9 +74,9 @@ public sealed class LoansDbContext(DbContextOptions<LoansDbContext> options)
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
-        modelBuilder.Entity<NotificationResponse>(entity =>
+        modelBuilder.Entity<MessageBirdResponse>(entity =>
         {
-            entity.ToTable("NotificationResponses");
+            entity.ToTable("MessageBirdResponses");
             entity.HasKey(response => response.Id);
             entity.Property(response => response.Id).ValueGeneratedOnAdd();
             entity.Property(response => response.CreditNumber).IsRequired();

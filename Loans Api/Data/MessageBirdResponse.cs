@@ -1,6 +1,6 @@
 namespace Loans_Api.Data;
 
-public sealed class NotificationResponse
+public sealed class MessageBirdResponse
 {
     public int Id { get; set; }
 

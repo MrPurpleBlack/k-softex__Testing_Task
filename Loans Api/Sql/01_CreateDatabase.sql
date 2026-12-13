@@ -1,5 +1,0 @@
-IF DB_ID(N'Loans') IS NULL
-BEGIN
-    CREATE DATABASE [Loans];
-END;
-GO

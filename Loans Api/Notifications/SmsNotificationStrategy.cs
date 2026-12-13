@@ -88,7 +88,7 @@ public sealed class SmsNotificationStrategy : INotificationStrategy
                 CreditNumber = creditNumber,
                 Provider = "MessageBird",
                 ProviderMessageId = sms.Id,
-                Status = status?.Status?.ToString() ?? "unknown",
+                Status = status?.Status?.ToString() ?? string.Empty,
                 StatusDatetimeUtc = status?.StatusDatetime ?? sms.Created ?? DateTime.UtcNow,
                 CreatedAtUtc = DateTime.UtcNow
             };

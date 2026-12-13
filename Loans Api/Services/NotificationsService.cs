@@ -26,30 +26,9 @@ public class NotificationsService : NotificationService.NotificationServiceBase
         GetNotificationsRequest request,
         ServerCallContext context)
     {
-        var creditNumber = request.CreditNumber?.Trim();
-
-        if (string.IsNullOrWhiteSpace(creditNumber))
-        {
-            throw new InvalidArgumentException("Credit number is required.");
-        }
-
-        if (request.FromUtc is null)
-        {
-            throw new InvalidArgumentException("From UTC is required.");
-        }
-
-        if (request.ToUtc is null)
-        {
-            throw new InvalidArgumentException("To UTC is required.");
-        }
-
+        var creditNumber = request.CreditNumber?.Trim() ?? string.Empty;
         var fromUtc = request.FromUtc.ToDateTime();
         var toUtc = request.ToUtc.ToDateTime();
-
-        if (fromUtc > toUtc)
-        {
-            throw new InvalidArgumentException("From UTC must be before or equal to To UTC.");
-        }
 
         var notifications = await _repository.GetNotificationsAsync(
             creditNumber,

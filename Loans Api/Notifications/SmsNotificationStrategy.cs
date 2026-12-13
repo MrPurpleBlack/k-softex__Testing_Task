@@ -64,12 +64,16 @@ public sealed class SmsNotificationStrategy : INotificationStrategy
 
         var notificationOptions = _notificationOptions.CurrentValue;
         var culture = CultureInfo.GetCultureInfo(notificationOptions.DefaultCulture);
+        var amountFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
+        amountFormat.CurrencySymbol = loan.Currency;
 
         var text = templateText
             .Replace("{CreditNumber}", creditNumber, StringComparison.OrdinalIgnoreCase)
             .Replace("{Name}", customer.Name, StringComparison.OrdinalIgnoreCase)
-            .Replace("{Amount}", loan.Amount.ToString("C", culture), StringComparison.OrdinalIgnoreCase)
-            .Replace("{DueDate}", loan.DueDate.ToString("d", culture), StringComparison.OrdinalIgnoreCase);
+            .Replace("{Amount}", loan.Amount.ToString("C", amountFormat), StringComparison.OrdinalIgnoreCase)
+            // TODO: Assuming the date is already in the cutomers local time zone
+            // otherwise change the type to datetime and add timezone to the customer
+            .Replace("{DueDate}", loan.DueDate.ToString("d", culture), StringComparison.OrdinalIgnoreCase); 
 
         try
         {

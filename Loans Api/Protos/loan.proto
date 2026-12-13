@@ -4,11 +4,12 @@ option csharp_namespace = "Loans.proto";
 
 import "google/protobuf/timestamp.proto";
 import "google/type/date.proto";
+import "google/type/money.proto";
 
 message Loan {
   int32                     id                  = 1;
   string                    credit_number       = 2;
-  double                    amount              = 3;
+  google.type.Money         amount              = 3;
   google.type.Date          due_date            = 4;
   google.protobuf.Timestamp closed_time_utc     = 5;
 }

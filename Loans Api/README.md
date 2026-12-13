@@ -16,7 +16,6 @@ Current implementation works as a skeleton for a basic functionality. In the fut
 
 - Add cache layer between Service and DB so there is no latency from db query;
 - Move all the notification logic to a separate microservice, implement kafka topics to trasport data and add inbox/outbox to ensure data delivery;
-- Add for each customer their local timezone, for the international support, and to the loan add currency;
 - Add .net Resources to support several languages.
 
 ---

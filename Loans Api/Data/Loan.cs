@@ -10,6 +10,8 @@ public sealed class Loan
 
     public decimal Amount { get; set; }
 
+    public required string Currency { get; set; }
+
     public DateOnly DueDate { get; set; }
 
     public DateTime? ClosedTimeUtc { get; set; }

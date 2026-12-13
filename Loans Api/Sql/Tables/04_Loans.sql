@@ -8,6 +8,7 @@ BEGIN
         Id            int            NOT NULL IDENTITY(1, 1),
         CreditNumber  nvarchar(100)  NOT NULL,
         Amount        decimal(18, 2) NOT NULL,
+        Currency      nvarchar(3)    NOT NULL,
         DueDate       date           NOT NULL,
         ClosedTimeUtc datetime2      NULL,
         CONSTRAINT PK_Loans PRIMARY KEY (Id),

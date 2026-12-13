@@ -6,6 +6,7 @@ import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
 import "google/type/date.proto";
+import "google/type/money.proto";
 import "loan.proto";
 
 service LoanService {
@@ -53,7 +54,7 @@ message GetLoansResponse {
 
 message CreateLoanRequest {
   string                     credit_number     = 1;
-  double                     amount            = 2;
+  google.type.Money          amount            = 2;
   google.type.Date           due_date          = 3;
   google.protobuf.Timestamp  closed_time_utc   = 4;
 }

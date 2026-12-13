@@ -60,6 +60,7 @@ public class LoanRepository : ILoanRepository
 
         existing.CreditNumber = loan.CreditNumber;
         existing.Amount = loan.Amount;
+        existing.Currency = loan.Currency;
         existing.DueDate = loan.DueDate;
         existing.ClosedTimeUtc = loan.ClosedTimeUtc;
 

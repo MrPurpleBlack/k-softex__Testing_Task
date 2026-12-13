@@ -35,6 +35,9 @@ public sealed class LoansDbContext(DbContextOptions<LoansDbContext> options)
             entity.Property(loan => loan.Amount)
                 .HasPrecision(18, 2)
                 .IsRequired();
+            entity.Property(loan => loan.Currency)
+                .HasMaxLength(3)
+                .IsRequired();
             entity.Property(loan => loan.DueDate).IsRequired();
 
             entity.HasOne(loan => loan.Customer)

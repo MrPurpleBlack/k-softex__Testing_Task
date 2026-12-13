@@ -6,6 +6,7 @@ using Loans.proto;
 using LoanEntity = Loans_Api.Data.Loan;
 using Loan = Loans.proto.Loan;
 using Date = Google.Type.Date;
+using Money = Google.Type.Money;
 
 namespace Loans_Api.Services;
 
@@ -84,7 +85,7 @@ public class LoansService : LoanService.LoanServiceBase
 
     private static LoanEntity ToLoanEntity(
         string creditNumber,
-        double amount,
+        Money? amount,
         Date? dueDate,
         Timestamp? closedTimeUtc)
     {
@@ -93,9 +94,20 @@ public class LoansService : LoanService.LoanServiceBase
             throw new InvalidArgumentException("Credit number is required.");
         }
 
-        if (amount <= 0)
+        if (amount is null)
+        {
+            throw new InvalidArgumentException("Amount is required.");
+        }
+
+        if (amount.DecimalValue <= 0)
         {
             throw new InvalidArgumentException("Amount must be greater than zero.");
+        }
+
+        var currency = amount.CurrencyCode?.Trim().ToUpperInvariant();
+        if (string.IsNullOrEmpty(currency) || currency.Length != 3 || !currency.All(char.IsLetter))
+        {
+            throw new InvalidArgumentException("Amount.Currency must be a three-letter ISO 4217 code.");
         }
 
         if (dueDate is null)
@@ -106,7 +118,8 @@ public class LoansService : LoanService.LoanServiceBase
         return new LoanEntity
         {
             CreditNumber = creditNumber.Trim(),
-            Amount = (decimal)amount,
+            Amount = amount.DecimalValue,
+            Currency = currency,
             DueDate = new DateOnly(dueDate.Year, dueDate.Month, dueDate.Day),
             ClosedTimeUtc = closedTimeUtc?.ToDateTime()
         };
@@ -118,7 +131,11 @@ public class LoansService : LoanService.LoanServiceBase
         {
             Id = loan.Id,
             CreditNumber = loan.CreditNumber,
-            Amount = (double)loan.Amount,
+            Amount = new Money
+            {
+                DecimalValue = loan.Amount,
+                CurrencyCode = loan.Currency,
+            },
             DueDate = new Date { Year = loan.DueDate.Year, Month = loan.DueDate.Month, Day = loan.DueDate.Day },
             ClosedTimeUtc = loan.ClosedTimeUtc is { } closedTimeUtc
                 ? Timestamp.FromDateTime(closedTimeUtc)

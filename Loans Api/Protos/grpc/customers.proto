@@ -2,6 +2,7 @@ syntax = "proto3";
 package loans.proto;
 option csharp_namespace = "Loans.proto";
 
+import "customer.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 
@@ -19,14 +20,14 @@ service CustomerService {
     };
   }
 
-  rpc CreateCustomer(CreateCustomerRequest) returns (Customer) {
+  rpc CreateCustomer(Customer) returns (Customer) {
     option (google.api.http) = {
       post: "/customers"
       body: "*"
     };
   }
 
-  rpc UpdateCustomer(UpdateCustomerRequest) returns (Customer) {
+  rpc UpdateCustomer(Customer) returns (Customer) {
     option (google.api.http) = {
       put: "/customers/{credit_number}"
       body: "*"
@@ -40,30 +41,12 @@ service CustomerService {
   }
 }
 
-message Customer {
-  string                    credit_number      = 1;
-  string                    name               = 2;
-  string                    phone_number       = 3;
-}
-
 message GetCustomersResponse {
   repeated Customer         customers          = 1;
 }
 
 message GetCustomerRequest {
   string                    credit_number      = 1;
-}
-
-message CreateCustomerRequest {
-  string                    credit_number      = 1;
-  string                    name               = 2;
-  string                    phone_number       = 3;
-}
-
-message UpdateCustomerRequest {
-  string                    credit_number      = 1;
-  string                    name               = 2;
-  string                    phone_number       = 3;
 }
 
 message DeleteCustomerRequest {

@@ -5,8 +5,15 @@ option csharp_namespace = "Loans.proto";
 import "enums/notification_type.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/timestamp.proto";
+import "notification.proto";
 
 service NotificationService {
+
+  rpc GetNotifications(GetNotificationsRequest) returns (GetNotificationsResponse) {
+    option (google.api.http) = {
+      get: "/notifications"
+    };
+  }
 
   rpc CreateNotification(CreateNotificationRequest) returns (Notification) {
     option (google.api.http) = {
@@ -23,11 +30,14 @@ service NotificationService {
   }
 }
 
-message Notification {
-  int32                     id                 = 1;
-  string                    credit_number      = 2;
-  NotificationType          notification_type  = 3;
-  google.protobuf.Timestamp sent_date_utc      = 4;
+message GetNotificationsRequest {
+  string                    credit_number      = 1;
+  google.protobuf.Timestamp from_utc           = 2;
+  google.protobuf.Timestamp to_utc             = 3;
+}
+
+message GetNotificationsResponse {
+  repeated Notification     notifications      = 1;
 }
 
 message CreateNotificationRequest {

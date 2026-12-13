@@ -27,6 +27,18 @@ public class NotificationsRepository : INotificationsRepository
         return template.TemplateText;
     }
 
+    public Task<List<Notification>> GetNotificationsAsync(string creditNumber, DateTime? fromUtc, DateTime? toUtc, CancellationToken cancellationToken)
+    {
+        return _db.Notifications
+            .AsNoTracking()
+            .Where(notification =>
+                string.IsNullOrEmpty(creditNumber) || notification.CreditNumber == creditNumber &&
+                fromUtc == null || notification.SentDateUtc >= fromUtc &&
+                fromUtc == toUtc || notification.SentDateUtc <= toUtc)
+            .OrderByDescending(notification => notification.SentDateUtc)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task AddNotificationAsync(Notification notification, CancellationToken cancellationToken)
     {
         _db.Notifications.Add(notification);

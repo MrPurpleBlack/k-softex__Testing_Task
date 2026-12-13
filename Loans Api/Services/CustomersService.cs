@@ -34,7 +34,7 @@ public class CustomersService : CustomerService.CustomerServiceBase
         return ToProto(customer);
     }
 
-    public override async Task<Customer> CreateCustomer(CreateCustomerRequest request, ServerCallContext context)
+    public override async Task<Customer> CreateCustomer(Customer request, ServerCallContext context)
     {
         var customer = new CustomerEntity
         {
@@ -50,7 +50,7 @@ public class CustomersService : CustomerService.CustomerServiceBase
         return ToProto(customer);
     }
 
-    public override async Task<Customer> UpdateCustomer(UpdateCustomerRequest request, ServerCallContext context)
+    public override async Task<Customer> UpdateCustomer(Customer request, ServerCallContext context)
     {
         var customer = new CustomerEntity
         {

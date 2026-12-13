@@ -1,0 +1,13 @@
+syntax = "proto3";
+package loans.proto;
+option csharp_namespace = "Loans.proto";
+
+import "enums/notification_type.proto";
+import "google/protobuf/timestamp.proto";
+
+message Notification {
+  int32                     id                 = 1;
+  string                    credit_number      = 2;
+  NotificationType          notification_type  = 3;
+  google.protobuf.Timestamp sent_date_utc      = 4;
+}

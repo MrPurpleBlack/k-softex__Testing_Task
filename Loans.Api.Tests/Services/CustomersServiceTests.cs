@@ -7,6 +7,7 @@ using Loans_Api.Services;
 using Loans.proto;
 using Microsoft.EntityFrameworkCore;
 using Moq;
+using Customer = Loans.proto.Customer;
 using CustomerEntity = Loans_Api.Data.Customer;
 
 namespace Loans.Api.Tests.Services;
@@ -73,7 +74,7 @@ public class CustomersServiceTests
     public async Task CreateCustomer_CreatesCustomer()
     {
         var created = await _service.CreateCustomer(
-            new CreateCustomerRequest
+            new Customer
             {
                 CreditNumber = " Test1 ",
                 Name = " Test Name ",
@@ -92,7 +93,7 @@ public class CustomersServiceTests
     [Fact]
     public async Task CreateCustomer_InvalidArgument()
     {
-        var request = new CreateCustomerRequest
+        var request = new Customer
         {
             CreditNumber = " ",
             Name = "Test Name",
@@ -124,7 +125,7 @@ public class CustomersServiceTests
     [Fact]
     public async Task CreateCustomer_AlreadyExists()
     {
-        var request = new CreateCustomerRequest
+        var request = new Customer
         {
             CreditNumber = "Test",
             Name = "Test Name",
@@ -139,7 +140,7 @@ public class CustomersServiceTests
     public async Task UpdateCustomer_UpdatesCustomer()
     {
         var result = await _service.UpdateCustomer(
-            new UpdateCustomerRequest
+            new Customer
             {
                 CreditNumber = " Test ",
                 Name = " Updated Name ",
@@ -158,7 +159,7 @@ public class CustomersServiceTests
     [Fact]
     public async Task UpdateCustomer_NotFound()
     {
-        var request = new UpdateCustomerRequest
+        var request = new Customer
         {
             CreditNumber = "Test1",
             Name = "Test Name",

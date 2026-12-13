@@ -7,6 +7,8 @@ public interface INotificationsRepository
 {
     Task<string> GetNotificationTemplateAsync(NotificationType type, CancellationToken cancellationToken);
 
+    Task<List<Notification>> GetNotificationsAsync(string creditNumber, DateTime? fromUtc, DateTime? toUtc, CancellationToken cancellationToken);
+
     Task AddNotificationAsync(Notification notification, CancellationToken cancellationToken);
 
     Task<Template> UpdateNotificationTemplateAsync(Template template, CancellationToken cancellationToken);

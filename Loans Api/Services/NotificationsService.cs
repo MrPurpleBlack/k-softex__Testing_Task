@@ -27,8 +27,8 @@ public class NotificationsService : NotificationService.NotificationServiceBase
         ServerCallContext context)
     {
         var creditNumber = request.CreditNumber?.Trim() ?? string.Empty;
-        var fromUtc = request.FromUtc.ToDateTime();
-        var toUtc = request.ToUtc.ToDateTime();
+        var fromUtc = request.FromUtc?.ToDateTime();
+        var toUtc = request.ToUtc?.ToDateTime();
 
         var notifications = await _repository.GetNotificationsAsync(
             creditNumber,

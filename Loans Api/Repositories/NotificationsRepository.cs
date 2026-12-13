@@ -34,7 +34,7 @@ public class NotificationsRepository : INotificationsRepository
             .Where(notification =>
                 string.IsNullOrEmpty(creditNumber) || notification.CreditNumber == creditNumber &&
                 fromUtc == null || notification.SentDateUtc >= fromUtc &&
-                fromUtc == toUtc || notification.SentDateUtc <= toUtc)
+                fromUtc == null || notification.SentDateUtc <= toUtc)
             .OrderByDescending(notification => notification.SentDateUtc)
             .ToListAsync(cancellationToken);
     }
